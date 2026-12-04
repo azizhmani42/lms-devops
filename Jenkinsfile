@@ -45,8 +45,33 @@ pipeline {
                 sh 'docker compose ps'
             }
         }
-    }
+    
+        stage('Monitoring') {
+            steps {
+                sh '''
+                   docker compose -p monitoring -f monitoring/docker-compose.monitoring.yml up -d --remove-orphans
+                   sleep 5
+                   curl -sf -X POST http://localhost:9090/-/reload || true
+                   docker compose -p monitoring -f monitoring/docker-compose.monitoring.yml ps
+                '''
+            }
+        }
 
+        stage('Health Check') {
+            steps {
+                sh '''
+                   for i in $(seq 1 12); do
+                     curl -sf http://localhost:9090/-/ready \
+                       && curl -sf http://localhost:3000/api/health \
+                       && curl -sf http://localhost:8081/healthz \
+                       && exit 0
+                     echo "En attente des services de monitoring... ($i/12)"
+                     sleep 5
+                   done
+                   echo "Monitoring non disponible" && exit 1
+                '''
+            }
+        }
     post {
         always {
             sh 'docker logout || true'
