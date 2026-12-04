@@ -18,6 +18,8 @@ services:
   prometheus:
     image: prom/prometheus
     container_name: prometheus
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     restart: unless-stopped
     command:
       - --config.file=/etc/prometheus/prometheus.yml
@@ -35,6 +37,8 @@ services:
   grafana:
     image: grafana/grafana
     container_name: grafana
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     restart: unless-stopped
     ports:
       - "3000:3000"
@@ -43,8 +47,6 @@ services:
       - ./grafana/provisioning:/etc/grafana/provisioning:ro
     depends_on: [prometheus]
     networks: [monitoring]
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
 networks:
   monitoring:
 

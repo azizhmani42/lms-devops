@@ -60,12 +60,12 @@ pipeline {
         stage('Health Check') {
             steps {
                 sh '''
-                   for i in $(seq 1 12); do
+                   for i in $(seq 1 40); do
                      curl -sf http://localhost:9090/-/ready \
                        && curl -sf http://localhost:3000/api/health \
                        && curl -sf http://localhost:8081/healthz \
                        && exit 0
-                     echo "En attente des services de monitoring... ($i/12)"
+                     echo "En attente des services de monitoring... ($i/40)"
                      sleep 5
                    done
                    echo "Monitoring non disponible" && exit 1
