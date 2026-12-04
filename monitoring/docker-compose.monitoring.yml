@@ -43,7 +43,8 @@ services:
       - ./grafana/provisioning:/etc/grafana/provisioning:ro
     depends_on: [prometheus]
     networks: [monitoring]
-
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 networks:
   monitoring:
 
