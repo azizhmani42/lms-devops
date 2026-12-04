@@ -62,7 +62,7 @@ pipeline {
                 sh '''
                    for i in $(seq 1 40); do
                      curl -sf http://localhost:9090/-/ready \
-                       && curl -sf http://localhost:3000/api/health \
+                       && curl -sf http://localhost:3001/api/health \
                        && curl -sf http://localhost:8081/healthz \
                        && exit 0
                      echo "En attente des services de monitoring... ($i/40)"
