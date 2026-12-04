@@ -45,7 +45,7 @@ pipeline {
                 sh 'docker compose ps'
             }
         }
-    
+
         stage('Monitoring') {
             steps {
                 sh '''
@@ -72,6 +72,8 @@ pipeline {
                 '''
             }
         }
+    }
+
     post {
         always {
             sh 'docker logout || true'
